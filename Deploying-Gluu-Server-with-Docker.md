@@ -17,7 +17,7 @@ sudo docker run -d \
     --net=host \
     consul agent \
     -server \
-    -bind=(ifconfig eth0 | grep -oP 'inet addr:\K\S+') \
+    -bind=$(ifconfig eth0 | grep -oP 'inet addr:\K\S+') \
     -retry-join=$(ifconfig eth0 | grep -oP 'inet addr:\K\S+') \
     -bootstrap \
     -client=$(ifconfig eth0 | grep -oP 'inet addr:\K\S+') \

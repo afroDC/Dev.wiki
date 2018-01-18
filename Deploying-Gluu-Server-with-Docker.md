@@ -36,7 +36,7 @@ org-name: Your organization
 ```
 sudo docker run -d \
     gluufederation/config-init:3.1.1_dev \
-    --kv-host $(ifconfig eht0 | grep -oP 'inet addr:\K\S+') \
+    --kv-host $(ifconfig eth0 | grep -oP 'inet addr:\K\S+') \
     --kv-port 8500 \
     --domain <enter-domain-here> \
     --email '<email-here>' \

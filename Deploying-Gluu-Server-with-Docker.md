@@ -1,12 +1,11 @@
-This is a developmental build of Gluu Server utilizing docker containers. Currently working on troubleshooting SCIM. 
+This is a developmental build of Gluu Server utilizing docker containers. Currently working on integrating Shibboleth and minimizing image sizes.
 
-Note: With these instructions, the bind address automatically assigns to your eth0 (`(ifconfig eth0 | grep -oP 'inet addr:\K\S+')`) port for quick testing. In a hypothetical production environment you would want to keep everything on localhost except for oxauth.
+Note: With these instructions, the bind address automatically assigns to your eth0 (`(ifconfig eth0 | grep -oP 'inet addr:\K\S+')`) port for quick testing. In a production environment you would want to keep everything on localhost except for oxauth.
 
 Install Docker:
 
 ```
 sudo apt install docker.io
-sudo apt install docker
 ```
 
 Run Consul to use as a key-value store for the config-init values to be called by the other Gluu Server container modules:

@@ -68,7 +68,7 @@ sudo docker run -d \
     -e GLUU_LDAP_URL=$(ifconfig eth0 | grep -oP 'inet addr:\K\S+'):1389 \
     -e SERVICE_NAME=oxauth \
     -p 8081:8080 \
-    gluufederation/oxauth:3.1.1_dev
+    gluufederation/oxauth:3.1.2_dev
 ```
 
 Note here we need to change the `--add-host=<enter-domain-here>:..` to match the domain from our instance of `config-init`
@@ -81,7 +81,7 @@ sudo docker run -d \
     -e SERVICE_NAME=oxtrust \
     --add-host=<enter-domain-here>:$(ifconfig eth0 | grep -oP 'inet addr:\K\S+') \
     -p 8082:8080 \
-    gluufederation/oxtrust:3.1.1_dev
+    gluufederation/oxtrust:3.1.2_dev
 ```
 
 Now run NGINX in lieu of Apache2 in a standard Gluu Server installation.
@@ -95,5 +95,5 @@ sudo docker run -d \
     -e SERVICE_NAME=nginx \
     -p 80:80 \
     -p 443:443 \
-    gluufederation/nginx:3.1.1_dev
+    gluufederation/nginx:latest
 ```

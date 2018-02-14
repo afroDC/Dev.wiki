@@ -34,7 +34,7 @@ org-name: Your organization
 
 ```
 sudo docker run -d \
-    gluufederation/config-init:3.1.1_dev \
+    gluufederation/config-init:3.1.2_alpine \
     --kv-host <IP_ADDRESS> \
     --kv-port 8500 \
     --domain <enter-domain-here> \
@@ -44,18 +44,18 @@ sudo docker run -d \
     --save
 ```
 
-Now run openLDAP first, as oxAuth and oxTrust require it to run successfully. 
+Now run openDJ first, as oxAuth and oxTrust require it to run successfully. 
 
 ```
 sudo docker run -d \
-    --name openldap-master \
+    --name opendj \
     -e GLUU_KV_HOST=<IP_ADDRESS> \
     -e GLUU_LDAP_INIT=true \
     -e SERVICE_NAME=ldap-master \
     -e GLUU_LDAP_INIT_HOST=<IP_ADDRESS> \
     -e GLUU_LDAP_INIT_PORT=1389 \
     -p 1389:1389 \
-    gluufederation/openldap:3.1.1_dev
+    gluufederation/opendj:3.1.2_alpine
 ```
 
 Next we're going to initialize the oxAuth and oxTrust containers.
@@ -67,7 +67,7 @@ sudo docker run -d \
     -e GLUU_LDAP_URL=<IP_ADDRESS>:1389 \
     -e SERVICE_NAME=oxauth \
     -p 8081:8080 \
-    gluufederation/oxauth:3.1.2_dev
+    gluufederation/oxauth:3.1.2_alpine
 ```
 
 Note here we need to change the `--add-host=<enter-domain-here>:..` to match the domain from our instance of `config-init`
@@ -80,7 +80,7 @@ sudo docker run -d \
     -e SERVICE_NAME=oxtrust \
     --add-host=<enter-domain-here>:<IP_ADDRESS> \
     -p 8082:8080 \
-    gluufederation/oxtrust:3.1.2_dev
+    gluufederation/oxtrust:3.1.2_alpine
 ```
 
 Now run NGINX in lieu of Apache2 in a standard Gluu Server installation.

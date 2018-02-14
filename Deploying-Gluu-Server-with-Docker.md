@@ -1,7 +1,5 @@
 This is a developmental build of Gluu Server utilizing docker containers. Currently working on integrating Shibboleth and minimizing image sizes.
 
-Note: With these instructions, the bind address automatically assigns to your eth0 (`(ifconfig eth0 | grep -oP 'inet addr:\K\S+')`) port for quick testing. In a production environment you would want to keep everything on localhost except for oxauth.
-
 Install Docker:
 
 ```
@@ -9,6 +7,8 @@ sudo apt install docker.io
 ```
 
 Run Consul to use as a key-value store for the config-init values to be called by the other Gluu Server container modules:
+
+IP_ADDRESS can be localhost or the external IP. It must be the same throughout these instructions.
 
 ```
 sudo docker run -d \
